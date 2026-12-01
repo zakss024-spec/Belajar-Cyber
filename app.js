@@ -65,17 +65,70 @@
   $$(".nav-link").forEach(link => link.addEventListener("click", () => nav.classList.remove("open")));
 
   const courses = {
-    fundamentals: ["Cyber Fundamentals", "Mulai dari konsep CIA triad, aset, ancaman, risiko, dan keamanan digital."],
-    networking: ["Linux & Networking", "Pelajari shell, file permission, IP, DNS, port, dan protokol jaringan."],
-    websecurity: ["Web Application Security", "Kenali input validation, output encoding, session, dan access control."],
-    defense: ["Cyber Defense", "Latihan hardening, log analysis, monitoring, dan incident response."],
-    ctf: ["CTF & Digital Forensics", "Mulai dengan decoding, metadata, log, dan puzzle keamanan."]
+    fundamentals: {title:"Cyber Fundamentals", description:"Dasar keamanan digital: aset, ancaman, risiko, dan cara berpikir defensif.", lessons:[
+      ["Aset dan risiko","Mulai dengan mengenali aset yang perlu dilindungi, siapa yang mungkin mengancamnya, dan dampak jika aset terganggu. Risiko bukan hanya bug; risiko menggabungkan kemungkinan dan dampak."],
+      ["CIA Triad","Confidentiality menjaga data dari akses tidak sah. Integrity menjaga data tetap benar. Availability memastikan sistem bisa digunakan saat dibutuhkan."],
+      ["Threat, vulnerability, impact","Threat adalah potensi bahaya, vulnerability adalah kelemahan, dan impact adalah akibat. Kontrol keamanan mengurangi kemungkinan atau dampak."]
+    ]},
+    networking: {title:"Linux & Networking", description:"Pahami sistem operasi, alamat jaringan, nama domain, dan komunikasi dasar.", lessons:[
+      ["Linux filesystem dan permission","Direktori menyusun file. Permission read, write, execute menentukan akses untuk owner, group, dan others. Terapkan hak minimum yang diperlukan."],
+      ["IP, subnet, dan port","IP mengidentifikasi antarmuka jaringan. Subnet membagi jaringan. Port menunjukkan layanan pada sebuah host; port terbuka tidak otomatis berarti rentan."],
+      ["DNS dan HTTPS","DNS menerjemahkan nama domain menjadi alamat. HTTPS memakai TLS untuk membantu menjaga kerahasiaan dan integritas komunikasi."]
+    ]},
+    websecurity: {title:"Web Application Security", description:"Pelajari validasi input, sesi, kontrol akses, dan desain aplikasi yang aman.", lessons:[
+      ["Alur request web","Browser mengirim request; server memvalidasi, menjalankan logika, lalu mengirim response. Keputusan keamanan penting harus dibuat di server."],
+      ["Validasi dan output encoding","Validasi memastikan data sesuai aturan. Output encoding membantu mencegah input dianggap sebagai markup atau script saat ditampilkan."],
+      ["Authentication vs authorization","Authentication memastikan siapa pengguna. Authorization menentukan apa yang boleh dilakukan. Periksa izin pada setiap resource, bukan hanya saat login."]
+    ]},
+    defense: {title:"Cyber Defense", description:"Bangun kebiasaan monitoring, hardening, dan respons insiden.", lessons:[
+      ["Hardening","Matikan layanan yang tidak dibutuhkan, perbarui sistem, gunakan konfigurasi aman, dan batasi hak akses."],
+      ["Membaca log","Perhatikan waktu, akun, sumber, hasil, dan pola berulang. Satu event sering tidak cukup; cari konteks dan korelasi."],
+      ["Respons insiden","Catat temuan, batasi dampak, simpan bukti dengan benar, pulihkan sistem, lalu evaluasi akar masalah."]
+    ]},
+    ctf: {title:"CTF & Digital Forensics", description:"Latihan analisis data fiktif, encoding, dan investigasi dasar.", lessons:[
+      ["Encoding bukan enkripsi","Base64 mengubah representasi data agar mudah dibawa, tetapi tidak menyembunyikan isi. Jangan gunakan encoding sebagai perlindungan rahasia."],
+      ["Hash dan integritas","Hash menghasilkan ringkasan data. Perubahan data biasanya menghasilkan hash berbeda; hash bukan cara membalikkan isi asli."],
+      ["Analisis artefak","Catat sumber, waktu, dan konteks file. Hindari mengubah bukti asli; bekerja pada salinan dan dokumentasikan langkah."]
+    ]}
   };
-  $$("[data-course]").forEach(button => button.addEventListener("click", () => {
-    const course = courses[button.dataset.course];
-    notify(course[0] + " — " + course[1]);
-  }));
-
+  const courseDialog = $("#course-dialog");
+  let activeCourse = null;
+  const completedCourses = new Set(JSON.parse(localStorage.getItem("bc-course-complete") || "[]"));
+  function renderCourse(courseId) {
+    const course = courses[courseId];
+    activeCourse = courseId;
+    $("#course-dialog-title").textContent = course.title;
+    $("#course-dialog-description").textContent = course.description;
+    const lessons = $("#course-dialog-lessons");
+    lessons.replaceChildren();
+    course.lessons.forEach((lesson,index) => {
+      const article = document.createElement("article");
+      article.className = "course-lesson";
+      const number = document.createElement("span");
+      number.className = "course-lesson-number";
+      number.textContent = String(index+1).padStart(2,"0");
+      const heading = document.createElement("h3");
+      heading.textContent = lesson[0];
+      const paragraph = document.createElement("p");
+      paragraph.textContent = lesson[1];
+      article.append(number,heading,paragraph);
+      lessons.append(article);
+    });
+    const done = completedCourses.has(courseId);
+    $("#course-dialog-progress").textContent = done ? "JALUR SELESAI" : course.lessons.length + " materi tersedia";
+    $("#course-mark").textContent = done ? "Batalkan selesai" : "Tandai selesai";
+    courseDialog.showModal();
+  }
+  $$("[data-course]").forEach(button => button.addEventListener("click", () => renderCourse(button.dataset.course)));
+  $("#course-close").addEventListener("click", () => courseDialog.close());
+  $("#course-mark").addEventListener("click", () => {
+    if (!activeCourse) return;
+    if (completedCourses.has(activeCourse)) completedCourses.delete(activeCourse);
+    else completedCourses.add(activeCourse);
+    localStorage.setItem("bc-course-complete", JSON.stringify([...completedCourses]));
+    renderCourse(activeCourse);
+    notify(completedCourses.has(activeCourse) ? "Jalur belajar ditandai selesai." : "Status jalur diperbarui.");
+  });
   const labs = {
     login: {
       title:"LOGIN LAB / SIMULATED WEB", url:"lab.belajar-cyber.local/login", mission:"Identify the demo account.",
@@ -187,5 +240,5 @@
       }
     });
   }, {rootMargin:"-35% 0px -55% 0px"});
-  ["academy","labs","defense","ctf"].forEach(id => {const el = document.getElementById(id); if(el) sectionObserver.observe(el);});
+  ["academy","labs","defense","ctf","global-chat"].forEach(id => {const el = document.getElementById(id); if(el) sectionObserver.observe(el);});
 })();
