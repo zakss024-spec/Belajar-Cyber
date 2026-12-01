@@ -22,6 +22,7 @@
       <a class="nav-link" href="#labs">Cyber Labs</a>
       <a class="nav-link" href="#defense">Defense</a>
       <a class="nav-link" href="#ctf">CTF Arena</a>
+      <a class="nav-link" href="#global-chat">Global Chat</a>
     </nav>
     <div class="top-actions"><span class="status-pill"><i></i> LAB ONLINE</span><button class="menu-toggle" id="menu-toggle" aria-label="Buka navigasi">☰</button></div>
   </header>
@@ -103,8 +104,18 @@
 
     <section class="section ctf-section" id="ctf"><div class="shell ctf-inner"><div><div class="eyebrow">04 / CTF ARENA</div><h2>Think like an analyst.</h2><p>Challenge singkat untuk melatih pola pikir, ketelitian, dan pemecahan masalah.</p></div><div class="ctf-challenge"><div class="challenge-top"><span>CHALLENGE / 001</span><span class="tag">BEGINNER</span></div><h3>Decode the signal</h3><p>Pesan ini dikodekan menggunakan Base64. Decode di kotak latihan untuk menemukan flag.</p><div class="challenge-code">QkN7bGVhcm5fY3liZXJfc2FmZWx5fQ==</div><form id="ctf-form"><input id="ctf-answer" placeholder="BC{your_answer}" autocomplete="off" aria-label="Jawaban flag"><button class="button button-primary" type="submit">SUBMIT ↗</button></form><div id="ctf-feedback" class="ctf-feedback" aria-live="polite">FLAG CHECKER READY</div></div></div></section>
   </main>
+  <section class="section shell global-chat-section" id="global-chat">
+    <div class="section-heading"><div><div class="eyebrow">05 / COMMUNITY</div><h2>Ruang <span>diskusi.</span></h2></div><p>Diskusi belajar cybersecurity dengan komunitas. Jangan kirim data pribadi, password, atau target yang tidak kamu miliki izin untuk diuji.</p></div>
+    <div class="global-chat-layout">
+      <div class="chat-intro"><div class="chat-status"><span class="live-dot"></span><span id="chat-connection">CHAT BELUM TERHUBUNG</span></div><h3>Belajar bareng,<br>jaga ruang tetap aman.</h3><p>Gunakan nama panggilan, saling bantu memahami materi, dan laporkan pesan yang tidak pantas.</p><div class="chat-rules"><span>01</span> Jangan bagikan identitas pribadi <span>02</span> Jangan spam atau melecehkan <span>03</span> Diskusi hanya untuk belajar</div></div>
+      <div class="chat-panel"><div class="chat-panel-head"><span>GLOBAL / LOBBY</span><span id="chat-count">0 pesan</span></div><div id="chat-messages" class="chat-messages" aria-live="polite"><div class="chat-empty"><strong>Belum ada pesan.</strong><span>Chat global akan aktif setelah backend Supabase dikonfigurasi.</span></div></div><form id="global-chat-form" class="global-chat-form"><label class="sr-only" for="chat-nickname">Nama panggilan</label><input id="chat-nickname" maxlength="24" placeholder="Nama panggilan" autocomplete="nickname" required><label class="sr-only" for="chat-message">Pesan</label><input id="chat-message" maxlength="400" placeholder="Tulis pesan belajar..." autocomplete="off" required><button type="submit" id="chat-send" aria-label="Kirim pesan">KIRIM ↗</button></form><div id="chat-feedback" class="chat-feedback" role="status">Chat belum dikonfigurasi.</div></div>
+    </div>
+  </section>
   <footer class="footer shell"><a class="brand" href="#home"><span class="brand-mark">⌁</span><span class="brand-word">BELAJAR<span>CYBER</span></span></a><span>LEARN ETHICALLY. DEFEND INTELLIGENTLY.</span><span>© <span id="year"></span> BELAJAR CYBER</span></footer>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="supabase-config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="app.js"></script>
+  <script src="global-chat.js"></script>
 </body>
 </html>
