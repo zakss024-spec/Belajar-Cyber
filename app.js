@@ -16,8 +16,8 @@
   const glitchTargets = [".brand-word", "h1", ".section-heading h2", ".ctf-inner h2", ".console-label"];
   glitchTargets.forEach(selector => $(selector).forEach(element => {
     element.classList.add("glitch-text");
-    element.setAttribute("data-glitch", element.textContent.trim().replace(/\\s+/g, " "));
-    element.setAttribute("aria-label", element.textContent.trim().replace(/\\s+/g, " "));
+    element.setAttribute("data-glitch", element.textContent.trim().replace(/\s+/g, " "));
+    element.setAttribute("aria-label", element.textContent.trim().replace(/\s+/g, " "));
   }));
 
 
