@@ -31,7 +31,7 @@ h2{font-weight:500!important}
 .glitch-text::before,.glitch-text::after{mix-blend-mode:screen}
 .global-chat-section{padding-top:20px}
 .global-chat-layout{display:grid;grid-template-columns:.8fr 1.2fr;gap:48px;align-items:start}
-.chat-intro{padding:24px 0;border-top:1px solid var(--line2}
+.chat-intro{padding:24px 0;border-top:1px solid var(--line2);
 }
 .chat-status,.chat-panel-head{display:flex;align-items:center;gap:9px;font:9px var(--mono);letter-spacing:.1em;color:var(--green)}
 .chat-intro h3{font-size:clamp(26px,3vw,38px);line-height:1.15;letter-spacing:-.04em;margin:22px 0 14px;font-weight:500}
