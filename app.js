@@ -12,6 +12,15 @@
   }
   $("#year").textContent = new Date().getFullYear();
 
+  // Apply the glitch treatment to selected display typography, not every paragraph.
+  const glitchTargets = [".brand-word", "h1", ".section-heading h2", ".ctf-inner h2", ".console-label"];
+  glitchTargets.forEach(selector => $(selector).forEach(element => {
+    element.classList.add("glitch-text");
+    element.setAttribute("data-glitch", element.textContent.trim().replace(/\\s+/g, " "));
+    element.setAttribute("aria-label", element.textContent.trim().replace(/\\s+/g, " "));
+  }));
+
+
   // Subtle Matrix rain. It is decorative and respects reduced-motion settings.
   const canvas = $("#matrix-rain");
   const ctx = canvas.getContext("2d");
