@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#050906">
+  <meta name="description" content="Belajar Cyber — platform belajar cybersecurity, web security, cyber defense, dan lab simulasi yang aman.">
+  <title>Belajar Cyber — Cybersecurity Learning Lab</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23050906'/%3E%3Cpath d='M50 12 82 28v25c0 20-13 30-32 38C31 83 18 73 18 53V28z' fill='none' stroke='%2339ff78' stroke-width='7'/%3E%3Cpath d='m35 51 10 10 22-25' fill='none' stroke='%2339ff78' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient" aria-hidden="true"></div>
+  <canvas id="matrix-rain" aria-hidden="true"></canvas>
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="Belajar Cyber beranda">
+      <span class="brand-mark"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M18 3 31 9v10c0 8-5 12-13 15C10 31 5 27 5 19V9z" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="m11 18 5 5 10-12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <span class="brand-word">BELAJAR<span>CYBER</span></span>
+    </a>
+    <nav class="top-nav" aria-label="Navigasi utama">
+      <a class="nav-link active" href="#academy">Academy</a>
+      <a class="nav-link" href="#labs">Cyber Labs</a>
+      <a class="nav-link" href="#defense">Defense</a>
+      <a class="nav-link" href="#ctf">CTF Arena</a>
+    </nav>
+    <div class="top-actions"><span class="status-pill"><i></i> LAB ONLINE</span><button class="menu-toggle" id="menu-toggle" aria-label="Buka navigasi">☰</button></div>
+  </header>
+
+  <main id="home">
+    <section class="hero shell">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="eyebrow-line"></span> CYBERSECURITY LEARNING PLATFORM</div>
+        <h1>Understand the<br><span>digital frontier.</span></h1>
+        <p class="hero-description">Belajar keamanan siber dari dasar. Praktik di lab yang disediakan. Temukan celah, pahami risikonya, lalu bangun pertahanan yang lebih kuat.</p>
+        <div class="hero-actions"><a class="button button-primary" href="#academy">Mulai belajar <span>↗</span></a><a class="button button-ghost" href="#labs"><span class="play-icon">▷</span> Jelajahi lab</a></div>
+        <div class="hero-meta"><span><b>01</b> LEARN</span><span><b>02</b> PRACTICE</span><span><b>03</b> DEFEND</span></div>
+      </div>
+      <div class="hero-console">
+        <div class="console-head"><div class="window-dots"><i></i><i></i><i></i></div><span>bc://welcome-terminal</span><span class="console-lock">● SECURE</span></div>
+        <div class="console-body">
+          <div class="console-label">BELAJAR CYBER / TERMINAL</div>
+          <div class="terminal-line"><span class="prompt">bc</span> <span class="muted">~</span> <span class="command">whoami</span></div>
+          <div class="terminal-output">learner<span class="cursor">_</span></div>
+          <div class="terminal-line"><span class="prompt">bc</span> <span class="muted">~</span> <span class="command">cat mission.txt</span></div>
+          <div class="terminal-output mission">Understand systems.<br>Find weaknesses ethically.<br>Protect what matters.</div>
+          <div class="terminal-line"><span class="prompt">bc</span> <span class="muted">~</span> <span class="command">status --lab</span></div>
+          <div class="terminal-output status-output"><span>●</span> Sandbox ready <span class="status-bracket">[LOCAL SIMULATION]</span></div>
+          <div class="console-bottom"><span>SESSION: LEARNER-001</span><span>ACCESS: TRAINING ONLY</span></div>
+        </div>
+      </div>
+      <div class="hero-index">BC / 001 <span>SCROLL TO EXPLORE ↓</span></div>
+    </section>
+
+    <section class="metrics shell" aria-label="Ringkasan platform">
+      <div class="metric"><span class="metric-value">05<span>+</span></span><span class="metric-label">LEARNING PATHS</span></div>
+      <div class="metric"><span class="metric-value">LAB<span>_</span></span><span class="metric-label">SAFE PRACTICE ENVIRONMENT</span></div>
+      <div class="metric"><span class="metric-value">0<span>×</span></span><span class="metric-label">REAL-WORLD TARGETS</span></div>
+      <div class="metric metric-note"><span class="metric-label">LEARN WITH PURPOSE.</span><span class="metric-label">PRACTICE WITH PERMISSION.</span></div>
+    </section>
+
+    <section class="section shell" id="academy">
+      <div class="section-heading"><div><div class="eyebrow">01 / THE ACADEMY</div><h2>Build your <span>foundation.</span></h2></div><p>Materi terstruktur untuk membentuk pemahaman, bukan sekadar menghafal tools.</p></div>
+      <div class="path-grid">
+        <article class="path-card path-featured"><div class="card-top"><span class="card-number">PATH / 01</span><span class="tag">START HERE</span></div><div class="path-icon">⌘</div><h3>Cyber Fundamentals</h3><p>Kenali cara kerja internet, sistem, ancaman, dan prinsip keamanan digital.</p><div class="path-meta"><span>6 MODULES</span><span>BEGINNER</span></div><button class="text-action" data-course="fundamentals">Lihat materi <span>↗</span></button></article>
+        <article class="path-card"><div class="card-top"><span class="card-number">PATH / 02</span><span class="tag tag-muted">CORE SKILL</span></div><div class="path-icon">⌁</div><h3>Linux & Networking</h3><p>Pelajari command line, permission, IP, DNS, port, dan protokol.</p><div class="path-meta"><span>8 MODULES</span><span>BEGINNER</span></div><button class="text-action" data-course="networking">Lihat materi <span>↗</span></button></article>
+        <article class="path-card"><div class="card-top"><span class="card-number">PATH / 03</span><span class="tag tag-muted">WEB SECURITY</span></div><div class="path-icon">⌘</div><h3>Web Application Security</h3><p>Memahami risiko aplikasi web, validasi input, sesi, dan kontrol akses.</p><div class="path-meta"><span>10 MODULES</span><span>INTERMEDIATE</span></div><button class="text-action" data-course="websecurity">Lihat materi <span>↗</span></button></article>
+        <article class="path-card"><div class="card-top"><span class="card-number">PATH / 04</span><span class="tag tag-muted">BLUE TEAM</span></div><div class="path-icon">⛨</div><h3>Cyber Defense</h3><p>Hardening, monitoring, analisis log, dan respons insiden.</p><div class="path-meta"><span>7 MODULES</span><span>INTERMEDIATE</span></div><button class="text-action" data-course="defense">Lihat materi <span>↗</span></button></article>
+        <article class="path-card"><div class="card-top"><span class="card-number">PATH / 05</span><span class="tag tag-muted">PRACTICAL</span></div><div class="path-icon">⌬</div><h3>CTF & Digital Forensics</h3><p>Latihan logika, analisis artefak, decoding, dan investigasi digital.</p><div class="path-meta"><span>12 CHALLENGES</span><span>ALL LEVELS</span></div><button class="text-action" data-course="ctf">Lihat materi <span>↗</span></button></article>
+      </div>
+    </section>
+
+    <section class="section lab-section" id="labs">
+      <div class="shell">
+        <div class="section-heading"><div><div class="eyebrow">02 / CONTROLLED ENVIRONMENT</div><h2>Practice in the <span>lab.</span></h2></div><p>Target latihan buatan Belajar Cyber. Semua interaksi berjalan sebagai simulasi lokal, bukan ke website publik.</p></div>
+        <div class="lab-layout">
+          <div class="lab-list">
+            <button class="lab-item active" data-lab="login"><span class="lab-id">LAB-01</span><span class="lab-name">Login & Access Control</span><span class="lab-level">EASY</span><span class="lab-arrow">↗</span></button>
+            <button class="lab-item" data-lab="shop"><span class="lab-id">LAB-02</span><span class="lab-name">Shop Logic</span><span class="lab-level">MEDIUM</span><span class="lab-arrow">↗</span></button>
+            <button class="lab-item" data-lab="logs"><span class="lab-id">LAB-03</span><span class="lab-name">Log Detective</span><span class="lab-level">EASY</span><span class="lab-arrow">↗</span></button>
+            <button class="lab-item" data-lab="code"><span class="lab-id">LAB-04</span><span class="lab-name">Secure Code Review</span><span class="lab-level">MEDIUM</span><span class="lab-arrow">↗</span></button>
+            <div class="lab-disclaimer"><span>ⓘ</span> Lab terisolasi. Tidak mengakses jaringan eksternal.</div>
+          </div>
+          <div class="lab-workspace">
+            <div class="workspace-head"><span><i class="live-dot"></i> <span id="lab-title">LOGIN LAB / SIMULATED WEB</span></span><span class="workspace-controls">□ &nbsp; ×</span></div>
+            <div class="workspace-tabs"><span class="tab-active">PREVIEW</span><span>MISSION</span><span>NOTES</span><span class="tab-spacer"></span><span class="sandbox-label">SANDBOX</span></div>
+            <div class="sim-browser"><div class="browser-bar"><span>● ● ●</span><div id="sim-url">lab.belajar-cyber.local/login</div><span>↻</span></div><div class="sim-content" id="sim-content">
+              <div class="sim-brand">NORTHSTAR<span> / TRAINING SITE</span></div><div class="sim-login"><div class="sim-title">Member access</div><p>Sign in to your training account.</p><label for="sim-user">USERNAME</label><input id="sim-user" autocomplete="off" placeholder="learner"><label for="sim-pass">PASSWORD</label><input id="sim-pass" type="password" placeholder="••••••••"><button id="sim-submit">SIGN IN <span>→</span></button><div id="sim-feedback" class="sim-feedback">TRAINING MODE — USE THE PROVIDED DEMO ACCOUNT</div></div><div class="sim-foot">DEMO APPLICATION · NO REAL ACCOUNTS</div>
+            </div></div>
+            <div class="workspace-foot"><span><i></i> SIMULATION ACTIVE</span><span id="lab-progress">MISSION 01 / 03</span><button id="reset-lab">RESET LAB ↺</button></div>
+          </div>
+        </div>
+        <div class="mission-strip"><div><span class="eyebrow">CURRENT MISSION</span><h3 id="mission-title">Identify the demo account.</h3><p id="mission-description">Periksa petunjuk lab dan gunakan akun latihan yang disediakan. Jangan gunakan kredensial pribadi.</p></div><div class="mission-action"><span id="mission-hint">HINT 01 / 02</span><button class="button button-ghost" id="show-hint">Tampilkan hint <span>↗</span></button></div></div>
+      </div>
+    </section>
+
+    <section class="section shell" id="defense">
+      <div class="section-heading"><div><div class="eyebrow">03 / DEFENSIVE SECURITY</div><h2>Find it. <span>Fix it.</span></h2></div><p>Setiap temuan harus diikuti pemahaman risiko dan tindakan mitigasi.</p></div>
+      <div class="defense-grid">
+        <div class="defense-copy"><div class="defense-symbol">⌁</div><h3>Security is a practice.</h3><p>Belajar membaca sinyal, memahami penyebab masalah, dan menerapkan kontrol yang tepat.</p><a class="text-action" href="#labs">Mulai dari lab <span>↗</span></a></div>
+        <div class="defense-checks"><div class="check-head"><span>SECURITY CHECKLIST</span><span>TRAINING</span></div><div class="check-row"><span class="check-index">01</span><span>Validasi input dan output encoding</span><span class="check-state">REVIEW</span></div><div class="check-row"><span class="check-index">02</span><span>Authentication & session management</span><span class="check-state">REVIEW</span></div><div class="check-row"><span class="check-index">03</span><span>Access control & least privilege</span><span class="check-state">REVIEW</span></div><div class="check-row"><span class="check-index">04</span><span>Security headers & HTTPS</span><span class="check-state">REVIEW</span></div><div class="check-row"><span class="check-index">05</span><span>Logging & incident response</span><span class="check-state">REVIEW</span></div><div class="check-foot">Checklist edukasi — bukan audit otomatis website publik.</div></div>
+      </div>
+    </section>
+
+    <section class="section ctf-section" id="ctf"><div class="shell ctf-inner"><div><div class="eyebrow">04 / CTF ARENA</div><h2>Think like an analyst.</h2><p>Challenge singkat untuk melatih pola pikir, ketelitian, dan pemecahan masalah.</p></div><div class="ctf-challenge"><div class="challenge-top"><span>CHALLENGE / 001</span><span class="tag">BEGINNER</span></div><h3>Decode the signal</h3><p>Pesan ini dikodekan menggunakan Base64. Decode di kotak latihan untuk menemukan flag.</p><div class="challenge-code">QkN7bGVhcm5fY3liZXJfc2FmZWx5fQ==</div><form id="ctf-form"><input id="ctf-answer" placeholder="BC{your_answer}" autocomplete="off" aria-label="Jawaban flag"><button class="button button-primary" type="submit">SUBMIT ↗</button></form><div id="ctf-feedback" class="ctf-feedback" aria-live="polite">FLAG CHECKER READY</div></div></div></section>
+  </main>
+  <footer class="footer shell"><a class="brand" href="#home"><span class="brand-mark">⌁</span><span class="brand-word">BELAJAR<span>CYBER</span></span></a><span>LEARN ETHICALLY. DEFEND INTELLIGENTLY.</span><span>© <span id="year"></span> BELAJAR CYBER</span></footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
